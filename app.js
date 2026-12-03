@@ -136,6 +136,7 @@
     var FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
     function norm(s) {
       return String(s).toLowerCase().replace(/[֑-ׇ]/g, '').replace(/[ךםןףץ]/g, function (c) { return FINAL[c]; })
+        .replace(/([א-ת])[״"׳'`](?=[א-ת])/g, '$1') // acronyms: חמ"ד = חמד, ט״ו = טו, ג׳ירפה = גירפה
         .replace(/[״"׳'`\-–_.,:;!?()\[\]{}+&/\\|·›]/g, ' ').replace(/\s+/g, ' ').trim();
     }
     function load() {
